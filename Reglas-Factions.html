@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reglamento Oficial - AetdraMC Factions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0b10;
+            --bg-secondary: #12131a;
+            --bg-tertiary: #1a1c29;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #ef4444;
+            --accent-purple: #a855f7;
+            --border: #27272a;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(180deg, #181024 0%, #0a0b10 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            max-width: 280px;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.4));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(239, 68, 68, 0.6));
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #f43f5e, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            width: 100%;
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .links-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-link {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-link:hover {
+            border-color: var(--accent-purple);
+            background-color: rgba(168, 85, 247, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(168, 85, 247, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2.5rem;
+            padding: 3rem 1.5rem;
+        }
+
+        aside {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        aside h2 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .toc-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: block;
+            padding: 0.4rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .toc-link:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.05);
+            padding-left: 0.75rem;
+        }
+
+        main {
+            min-width: 0;
+        }
+
+        section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2.section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.5rem;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-purple));
+            border-radius: 4px;
+        }
+
+        h3.subsection-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #f8fafc;
+            border-left: 3px solid var(--accent-purple);
+            padding-left: 0.75rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 1.75rem;
+            margin-bottom: 1.75rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            font-size: 0.975rem;
+        }
+
+        .rule-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .rule-card:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .rule-header {
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .rule-number {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-purple) 100%);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .punishment {
+            background-color: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-top: 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-left: 4px solid var(--danger);
+        }
+
+        .punishment strong {
+            color: #ef4444;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .note-box {
+            background-color: rgba(168, 85, 247, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .note-box p {
+            margin-bottom: 0;
+            color: #e2e8f0;
+        }
+
+        .note-box strong {
+            color: var(--accent-purple);
+        }
+
+        .clarification-item {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .clarification-title {
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .faction-bans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ban-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .ban-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .points-badge {
+            background-color: rgba(168, 85, 247, 0.15);
+            color: #d8b4fe;
+            font-size: 0.8rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        @media (max-width: 960px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: relative;
+                top: 0;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <a href="https://store.aetdramc.live" target="_blank" class="logo-link" title="Ir a la Tienda de AetdraMC">
+            <img src="./logo.png" alt="AetdraMC Factions Logo" class="logo-img">
+        </a>
+    </div>
+    <div class="header-content">
+        <h1>Reglamento Oficial - AetdraMC Factions</h1>
+        <p class="header-subtitle">Gracis por jugar AetdraMC Factions</p>
+        <div class="links-container">
+            <a href="https://aetdramc.live" target="_blank" class="btn-link">Sitio Web</a>
+            <a href="https://store.aetdramc.live" target="_blank" class="btn-link">Tienda</a>
+            <a href="https://discord.gg/aetdramc" target="_blank" class="btn-link">Discord</a>
+            <a href="#" class="btn-link">IP: play.aetdramc.live</a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <aside>
+        <h2>Secciones</h2>
+        <ul class="toc-list">
+            <li class="toc-item"><a href="#disclaimer" class="toc-link">Descargo de Responsabilidad</a></li>
+            <li class="toc-item"><a href="#clarifications" class="toc-link">Aclaraciones</a></li>
+            <li class="toc-item"><a href="#cannons" class="toc-link">Límites de Cañones</a></li>
+            <li class="toc-item"><a href="#base-buffer" class="toc-link">Reglas de Base y Buffer</a></li>
+            <li class="toc-item"><a href="#general-rules" class="toc-link">Raideo y Defensa General</a></li>
+            <li class="toc-item"><a href="#corners" class="toc-link">Reglas de Esquinas</a></li>
+            <li class="toc-item"><a href="#bans-misc" class="toc-link">Baneos de Facciones y Varios</a></li>
+            <li class="toc-item"><a href="#outpost" class="toc-link">Reglas de Outpost</a></li>
+            <li class="toc-item"><a href="#global-rules" class="toc-link">Reglas Globales</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <!-- DISCLAIMER -->
+        <section id="disclaimer">
+            <h2 class="section-title">Descargo de Responsabilidad (Disclaimer)</h2>
+            <p>Al unirse a AetdraMC, los jugadores deben aceptar los siguientes términos:</p>
+            <p>Es responsabilidad del jugador estar al tanto de las reglas y mantenerse actualizado si las reglas cambian.</p>
+            <p>Si se infringe alguna regla, ese jugador o la parte ofensora será sancionada según lo especificado en este documento o bajo la discreción de un administrador.</p>
+            <p>El staff verificado para Screenshare (compartir pantalla) se reserva el derecho de realizar un screenshare en cualquier momento y por cualquier motivo. Negarse a compartir pantalla, sin importar la excusa, resultará en la sanción indicada en este documento.</p>
+            
+            <div class="note-box" style="margin-top: 1.5rem;">
+                <p><strong>Todas las reglas están sujetas a la DISCRECIÓN DEL ADMINISTRADOR en cualquier momento.</strong></p>
+            </div>
+            
+            <p>Si no estás seguro de alguna regla o información indicada a continuación, por favor comunícate con un miembro del staff o crea un ticket de soporte en nuestro Discord.</p>
+            <p>Estas reglas cubren el realm de nuestras factions competitivas. Si tienes alguna pregunta sobre a qué realm pertenece una regla específica y no está claramente establecido en la regla, por favor comunícate con un miembro del staff o crea un ticket de soporte en nuestro Discord.</p>
+            <p><strong>Nota:</strong> El staff se reserva el derecho de editar, agregar o cambiar estas reglas en cualquier momento. Todos los cambios de reglas serán anunciados al público en el momento de la edición. En casos extremos, la administración se reserva el derecho de cambiar las reglas después de que se haya realizado la acción para proteger la red, a sus jugadores y a los miembros del staff.</p>
+        </section>
+
+        <!-- CLARIFICATIONS -->
+        <section id="clarifications">
+            <h2 class="section-title">Aclaraciones (Clarifications)</h2>
+            
+            <div class="clarification-item">
+                <div class="clarification-title">Reclamaciones de Raid (Raid Claims)</div>
+                <p>Un raid claim (reclamación de raid) se define como un grupo de claims (reclamaciones) conectados que exceden los 5 chunks en total. Cualquier cañón o cañón parcialmente construido por encima de la altura (Y) 10 que exista en un solo claim o en cualquier cantidad de claims conectados también se considera un raid claim. Cualquier claim o grupo de claims conectados con un cañón que tenga un cañón (barrel) en o por debajo de Y 10 NO se considera un raid claim a menos que tenga el potencial de penetrar (breach) la base base defensora (por ejemplo, un cañón de 1 sand stacker con un reverse hybrid). Solo se permite un raid claim de 7x7 chunks por lado para cañones de 1 stacker, el cual debe desreclamarse (unclaim) lo antes posible después de ser usado (a discreción del Staff Senior). Si decides (por ejemplo) construir un reverse hybrid al lado de un 1 stacker existente que está dentro de un claim de 5x5 chunks para intentar penetrar la base defensora, ese claim se puede ampliar a un claim de 21x21 chunks. Todo raid claim disparado a una base debe tener la intención real de raidear la base y no puede ser simplemente una caja (box) alineada sin nada con el fin de intentar robar una carrera de temporizador (timer race) a otra facción. Esto también significa que el cañón debe ser capaz de golpear la caja de spawners principal (main spawner box). Sin embargo, si ya existe un claim de 21x21 chunks separado en ese lado de la base defensora, dicho claim debe ser removido. Nota: No está permitido reclamar múltiples claims de 8 chunks en un intento de eludir esta regla; reclamar en exceso resultará en la sanción detallada en este documento. El staff tiene la última palabra sobre lo que es o no es un raid claim. No puedes generar (gen) ningún tipo de obstrucción que no se considere necesaria para la caja con el fin de evitar que otra facción gane temporizador en una base. También puedes tener un claim extra de 10x1 chunks para flotar (float in). Cualquier raid claim que realices debe tener al menos 5 bloques de tu cañón alineados con los claims de la base de la facción defensora.</p>
+            </div>
+
+            <div class="clarification-item">
+                <div class="clarification-title">Reclamaciones Anti Raid (Anti Raid Claims)</div>
+                <p>Cualquier claim que tenga un cañón disparando al raid claim de un enemigo o que dificulte la capacidad de los atacantes (raiders) para construir un cañón se clasifica como un claim anti-raid.</p>
+            </div>
+
+            <div class="clarification-item">
+                <div class="clarification-title">Herramientas Mejorables (Upgradeable Tools)</div>
+                <p>Las Harvester Hoes (azadas de cosecha) mejorables no se restaurarán (roll back) ni se devolverán si se pierden. Si no deseas perder tus herramientas, no las compartas con nadie.</p>
+            </div>
+
+            <div class="clarification-item">
+                <div class="clarification-title">Elegibilidad para Pagos (Payout Eligibility)</div>
+                <p>Debes tener al menos 90 murallas (walls) más una base con un tamaño mínimo de 3x3 chunks. De lo contrario, no serás elegible para los pagos (payout). Cualquier intento de eludir esta regla hará que la interpretación de la misma quede bajo la discreción de la administración.</p>
+            </div>
+
+            <div class="clarification-item">
+                <div class="clarification-title">Vacíos Legales (Loopholing)</div>
+                <p>Cualquier intento de buscar "vacíos legales" (loopholes) o de eludir las reglas está estrictamente prohibido. Usa el sentido común y, si es necesario, simplemente pide una aclaración al staff mediante un ticket. Los intentos de buscar vacíos en las reglas serán sancionados a discreción del administrador.</p>
+            </div>
+
+            <div class="clarification-item">
+                <div class="clarification-title">Error del Jugador (Player Error)</div>
+                <p>Si una facción olvida configurar su base correctamente (región de la base, núcleo de la facción/faction core, bloques mal impresos, olvidar un agujero abierto en su base), esto se clasificará como un error del jugador y NO se aplicará una restauración (rollback).</p>
+            </div>
+        </section>
+
+        <!-- CANNON LIMITS -->
+        <section id="cannons">
+            <h2 class="section-title">Límites de Cañones (Cannon Limits)</h2>
+            <p>Todos los cañones están permitidos, excepto por estos casos específicos enumerados a continuación que NO ESTÁN PERMITIDOS:</p>
+            <p>Nota: Disparar hacia la izquierda/derecha (left shooting) y en el aire (midairing) Estos NO ESTÁN PERMITIDOS en las cajas de cañones (cannon boxes) ni en las (bases).</p>
+            <div class="punishment" style="margin-top: 1rem; margin-bottom: 1.5rem;">
+                <strong style="font-size: 1.1rem; margin-bottom: 0.5rem; display: block; color: #ef4444;">Cañones Ilegales</strong>
+                <p style="color: #fca5a5; margin-bottom: 0.5rem; font-size: 0.95rem; text-align: left;">Los siguientes tipos de cañones están totalmente prohibidos:</p>
+                <div style="display: flex; flex-direction: column; gap: 4px; padding-left: 0.5rem;">
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Cañones de concreto</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Roof Cannons</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Midairs</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Horizontal Nuking</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Back Stacking desde el borde</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Multi-Shot (2 walls o más)</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Cañones con menor a 3 segundos (3s)</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Left / Right Shooters</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Infinite Left Shooters</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Pushnukes</p>
+                    <p style="color: #fca5a5; margin: 0; font-size: 0.95rem; text-align: left;">• Corner Cannons</p>
+                </div>
+            </div>
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>1. Cañones con Ajuste Doble</span>
+                    <span class="rule-number">Regla 1</span>
+                </div>
+                <p>Cualquier cañón que sea capaz de ajustarse dos veces (por ejemplo, Ufusions) NO ESTÁ PERMITIDO.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y el jugador que disparó el cañón será baneado por 7 días.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>2. Disparo por Encima de Y255</span>
+                    <span class="rule-number">Regla 2</span>
+                </div>
+                <p>Cualquier cañón que dispare arena o TNT en o por encima del nivel Y 255 NO ESTÁ PERMITIDO. Cualquier intento de eludir esta regla resultará en la misma sanción.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 4 puntos de facción, el jugador que construyó/disparó el cañón es baneado por 7 días, y la facción defensora recibe un rollback si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>3. Nukes Horizontales</span>
+                    <span class="rule-number">Regla 3</span>
+                </div>
+                <p>Los nukes horizontales (es decir, eliminadores de muros/wall removers, T-Nukers) NO ESTÁN PERMITIDOS.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y la facción defensora recibe un rollback si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>4. Reverse Hybrid Nukes y Límites</span>
+                    <span class="rule-number">Regla 4</span>
+                </div>
+                <p>Cualquier cañón (incluyendo reverse hybrid nuke) NO ESTÁ PERMITIDO a menos que el cañón (barrel) esté por debajo del nivel Y 10 y no dispare a una velocidad mayor de 3 segundos por disparo. Cualquier cañón que realice apilamiento inverso (reverse stacking) y nuke de cualquier manera con un cañón por encima de Y 10 no debe ser ajustable en el eje Y (si es únicamente un hybrid, se puede permitir que sea ajustable en el eje Y).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y la facción defensora recibe un rollback si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>5. Cañones Creadores de Lag</span>
+                    <span class="rule-number">Regla 5</span>
+                </div>
+                <p>Cualquier cañón que esté construido de una manera que cause lag intencionadamente en el servidor NO ESTÁ PERMITIDO. Por ejemplo, un cañón que use redstone/pistones con la intención de causar lag en el servidor.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El jugador que disparó/construyó el cañón será baneado permanentemente, y la facción ofensora recibe 4 puntos de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>6. Disparo en Wilderness usando Flotado (Float)</span>
+                    <span class="rule-number">Regla 6</span>
+                </div>
+                <p>NO puedes disparar a nada utilizando un flotado (float) en territorio salvaje (wilderness). Esto incluye flotar a través de claims de wilderness hacia uno de tus propios claims. Esto significa que NO puedes disparar a bases, buffer counters, side counters ni a nada más usando un float en wilderness.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 1 punto de facción y la facción defensora recibe un rollback si corresponde (A DISCRECIÓN DEL ADMINISTRADOR).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>7. Cañones con Multi-Traspaso por Botón</span>
+                    <span class="rule-number">Regla 7</span>
+                </div>
+                <p>Cualquier cañón que dispare a través de más de 1 muro (wall) o capa inversa (reverse layer) por cada pulsación de botón NO ESTÁ PERMITIDO.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 4 puntos de facción, el jugador que construyó/disparó el cañón es baneado por 7 días, y la facción defensora recibe un rollback si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>8. Push Nukes y Aperturas de Ancho Excesivo</span>
+                    <span class="rule-number">Regla 8</span>
+                </div>
+                <p>Cualquier cañón que use cualquier forma de push nuke o que cree un agujero de más de 5 bloques de ancho en un muro completamente cubierto de agua (watered wall) NO ESTÁ PERMITIDO.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y la facción defensora recibe un rollback si corresponde (A DISCRECIÓN DEL ADMINISTRADOR).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>9. Regla de 3 Segundos y Coordenadas X/Z</span>
+                    <span class="rule-number">Regla 9</span>
+                </div>
+                <p>Los cañones construidos para disparar a bases o buffer counters DEBEN cumplir con la regla de los 3 segundos (es decir, una muralla rota por cada 3 segundos). Puedes utilizar una palanca para crear un cañón automático (es decir, no es necesario mantener presionado el botón, un reloj de redstone conectado al cañón puede activarse o desactivarse en cualquier momento durante un raid, en cualquier nivel Y). Un cañón que apile menos de 10 de arena puede apilar en un máximo de 12 coordenadas X o Z. Esto significa que un cañón solo puede hacer un máximo de 12 agujeros de "5 bloques de ancho".</p>
+                <p>Clarification (Aclaración): El límite de velocidad del cañón no se aplica a ningún cañón que apile menos de 10 de arena en todas las direcciones (x/y/z) y no esté ajustado por encima de Y 10, con un mínimo de 0.2 segundos por muralla. Este mismo límite mínimo de velocidad se aplica si un atacante opta por hacer un 1-stack a una facción y luego un reverse hybrid. Sin embargo, se debe respetar el límite de velocidad del cañón de 3 segundos al disparar a cualquier capa inversa (reverse layers) por encima de Y 10. Si se dispara un cañón de contraataque (counter cannon), la velocidad debe ser de 3 segundos.</p>
+                <p>Por favor, consulta la Regla 5 de Raideo y Defensa General para obtener más detalles sobre cañones inversos y 1-stackers.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 4 puntos de facción, el jugador que construyó/disparó el cañón es baneado por 7 días, y la facción defensora recibe un rollback si corresponde. La sanción final queda a discreción del equipo de administración.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>10. Uso de Múltiples Cañones Simultáneos</span>
+                    <span class="rule-number">Regla 10</span>
+                </div>
+                <p>NO PUEDES utilizar múltiples cañones para raidear una base a menos que se utilicen para funciones diferentes (por ejemplo, un 1-stacker con un reverse hybrid detrás está PERMITIDO; sin embargo, un cañón de 200 de apilamiento detrás de otro cañón de 200 de apilamiento NO ESTÁ PERMITIDO).</p>
+                <p>In Addition (Adicionalmente): Esto se aplica a cañones en todos los valores paralelos de X y Z pertenecientes a facciones asociadas o coligadas (cohorting factions). Esta regla NO puede eludirse mediante el flotado en wilderness (wilderness floating). Utilizar un cañón para disparar a cualquier parte del buffer de una facción cuenta como un intento de raid y requiere el uso del mismo cañón.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y la facción defensora recibe un rollback si corresponde (A DISCRECIÓN DEL ADMINISTRADOR).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>11. Límite de TNT por Cañón</span>
+                    <span class="rule-number">Regla 11</span>
+                </div>
+                <p>Solo puedes usar un máximo de 4000 TNT por cañón. (Asegúrate también de que no cause lag en el servidor).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> En caso de que no haya un raid activo: Advertencia verbal, y se otorgarán 2 puntos de facción por reincidencia. En caso de un raid activo, o si el cañón está en proceso de construcción, la sanción será determinada por el Strike Team: El cañón será eliminado en todos los casos.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>12. Cañones Gusano (Worm Cannons)</span>
+                    <span class="rule-number">Regla 12</span>
+                </div>
+                <p>Puedes utilizar cañones que apilan arena horizontalmente (worm cannons). Estos cañones deben cumplir con el límite de velocidad de 3 segundos. Si estos cañones se cambian de un modo worm a un modo 255, se debe esperar 5 minutos.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y la facción defensora recibe un rollback si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>13. Límites de Sobreapilamiento (Overstackers)</span>
+                    <span class="rule-number">Regla 13</span>
+                </div>
+                <p>Los overstackers están permitidos, sin embargo, solo puedes sobreapilar un máximo de 6 bloques para raidear y un total de 6 bloques para contraatacar (la arena/altura de sobreapilamiento se reconoce por cualquier arena por encima de la altura de la pila de arena inicial) A MENOS QUE estés disparando a través de capas inversas (rev layers) desde abajo (en cuyo caso no hay límite máximo de sobreapilamiento).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y el cañón es eliminado mediante WorldEdit.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>15. Altura Mínima de Cajas de Cañón</span>
+                    <span class="rule-number">Regla 15</span>
+                </div>
+                <p>TODAS las cajas de cañones (cannon boxes) que disparen por encima del nivel Y 10 deben tener al menos 50 bloques de altura.</p>
+                <div class="note-box" style="margin-top: 1rem;">
+                    <p><strong>Nota:</strong> Para las partes 1-14, quien dispare el cañón ilegal será baneado por 7 días. Si no estás seguro de si tu cañón es ilegal, por favor pregunta antes de dispararlo.</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>16. Chimeneas en Cañones</span>
+                    <span class="rule-number">Regla 16</span>
+                </div>
+                <p>Tu cañón no puede tener ningún tipo de chimenea (chimney) sobre él.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y el cañón es eliminado mediante WorldEdit.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>17. Disposición Estática de TNT para Evitar Parches</span>
+                    <span class="rule-number">Regla 17</span>
+                </div>
+                <p>NO está permitido utilizar cañones que posicionen intencionalmente la TNT de manera estática o en movimiento para evitar reparaciones (patching). Un ejemplo es un arreglo de TNT (TNT array).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y la facción defensora recibe un rollback si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>18. Contraataques desde los Lados</span>
+                    <span class="rule-number">Regla 18</span>
+                </div>
+                <p>Está PERMITIDO contraatacar con cañón (counter cannon) desde los lados de una caja de cañón (puedes disparar únicamente desde los lados, no desde el frente ni desde atrás).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 3 puntos de facción y la facción defensora recibe un rollback si corresponde (A DISCRECIÓN DEL ADMINISTRADOR).
+                </div>
+            </div>
+        </section>
+
+        <!-- BASE & BUFFER RULES -->
+        <section id="base-buffer">
+            <h2 class="section-title">Reglas de Base y Buffer (Base & Buffer Rules)</h2>
+            
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>1. Buffer Máximo Permitido</span>
+                    <span class="rule-number">Regla 1</span>
+                </div>
+                <p>La cantidad máxima de buffer que se le permite tener a una facción es de 20 chunks (160 murallas) en cada dirección a partir de la muralla de la base.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá 24 horas para corregir cualquier claim ilegal existente. Si la base no se arregla en ese lapso, los claims serán retirados a la fuerza por el staff. Si la facción ofensora vuelve a extender los claims, recibirá 1 punto de facción. Si ocurre después del período de gracia, la facción recibirá automáticamente 1 punto de facción además de la eliminación de los claims ilegales.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>2. Espacio de Separación de 50 Chunks</span>
+                    <span class="rule-number">Regla 2</span>
+                </div>
+                <p>Debe haber una distancia (gap) de 50 chunks entre el final del buffer de la base de una facción y una base vecina. Esto excluye que tu propia facción tenga 2 bases una al lado de la otra, lo cual NO ESTÁ PERMITIDO. Cada facción solo puede tener 1 base por cuadrante, incluyendo claims de granjas (por ejemplo, tu granja de caña de azúcar no puede estar en el mismo cuadrante que tu base).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> En el caso de dos facciones distintas, la base que fue reclamada primero permanecerá, mientras que la segunda base será desreclamada para crear la distancia de 50 chunks. En el caso de dos bases pertenecientes a la misma facción, la base que fue reclamada más recientemente será desreclamada para crear la distancia de 50 chunks. Si alguna de las bases es reconstruida/reclamada de nuevo, la facción ofensora recibirá 1 punto de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>3. Base no Alcanzable por Enderpearls</span>
+                    <span class="rule-number">Regla 3</span>
+                </div>
+                <p>NO puedes diseñar tu base de manera que sea inalcanzable mediante enderpearls (por ejemplo, grandes espacios vacíos/air gaps).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final del período de gracia para corregir cualquier ilegalidad existente. Si la base no se arregla dentro de ese lapso, se colocarán muros/bloques mediante WorldEdit en el área con el espacio vacío, y la facción recibirá 3 puntos de facción. Si la infracción ocurre después del período de gracia, la facción ofensora recibirá automáticamente 3 puntos de facción, y se colocarán muros/bloques mediante WorldEdit en la zona vacía.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>4. Separación de Trituradoras de Spawners</span>
+                    <span class="rule-number">Regla 4</span>
+                </div>
+                <p>Tu base no puede estar dividida en diferentes secciones para distintos grinders de spawners. Los siguientes spawners deben estar todos dentro del mismo grinder: Aldeanos (Villagers) y Creepers. Esta sección debe estar cubierta por el mismo techo y dentro del mismo caparazón exterior (outer base shell) de la base.</p>
+                <p>Nota: Si no estás seguro de lo que significa esta regla, crea un ticket de soporte en nuestro Discord.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final del período de gracia para corregir cualquier ilegalidad existente. Si queda más de una sección después de este período, cualquier muro de separación será removido por el staff, y la facción recibirá 3 puntos de facción. Si la infracción ocurre después del período de gracia, la facción recibirá automáticamente 3 puntos de facción y cualquier muro divisorio será removido por el staff.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>5. Tamaño Máximo de Base</span>
+                    <span class="rule-number">Regla 5</span>
+                </div>
+                <p>Tu base puede tener un tamaño máximo de 8 x 8 chunks.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final de dicho período para reducir el tamaño de su base. Si la facción no reduce el tamaño, recibirá 3 puntos de facción y el tamaño de la base será reducido a la fuerza por el staff. Si la infracción ocurre después del período de gracia, la facción ofensora recibirá automáticamente 3 puntos de facción, y el tamaño de la base será reducido a la fuerza por el staff.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>6. Tamaño Mínimo de Base</span>
+                    <span class="rule-number">Regla 6</span>
+                </div>
+                <p>Tu base debe tener un tamaño mínimo de 3 x 3 chunks.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final de dicho período para aumentar el tamaño de su base. Si la facción no aumenta el tamaño, recibirá 3 puntos de facción y el tamaño de la base será aumentado a la fuerza por el staff. Si la infracción ocurre después del período de gracia, la facción ofensora recibirá automáticamente 3 puntos de facción, y el tamaño de la base será aumentado a la fuerza por el staff.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>7. Techo Único y con Agua</span>
+                    <span class="rule-number">Regla 7</span>
+                </div>
+                <p>Debe haber un único techo cubierto de agua (watered roof) que cubra todos los spawners de la facción.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final de dicho período para solucionar cualquier ilegalidad existente. Si el techo de la base no está cubierto con agua al finalizar el período de gracia, el agua se colocará mediante WorldEdit y la facción recibirá 3 puntos de facción. Si ocurre después del período de gracia, el techo de la base será cubierto de agua a la fuerza por el staff y la facción ofensora recibirá automáticamente 3 puntos de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>8. Cañones y Counters Permitidos en el Buffer</span>
+                    <span class="rule-number">Regla 8</span>
+                </div>
+                <p>Solo puedes tener un cañón dentro de tu buffer por lado de tu base, y dos cañones de contraataque (counters) que disparen por debajo de Y 10 por lado. Cada buffer counter solo puede dispararse/usarse en el lado de la base en el que está construido. Por ejemplo, si un buffer counter se construye en el lado norte de la base de una facción, solo se puede disparar hacia el lado norte. El cañón no puede ser cambiado o modificado para disparar en otra dirección (por ejemplo, usando un cañón de 360°).</p>
+                <p>Rule Exception (Excepción de la Regla): Puedes tener únicamente un buffer counter de 360° en tu buffer y ningún otro buffer counter en ese lado si decides hacerlo.</p>
+                <p>NO PUEDES construir múltiples buffer counters ni partes de múltiples buffer counters dentro de la misma caja (por ejemplo, construir un buffer counter en Y 20 y Y 120, y usar el buffer counter adicional si uno explota).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final del período de gracia para corregir cualquier ilegalidad existente. Si los cañones adicionales no se remueven antes del final del período de gracia, serán eliminados mediante WorldEdit por el staff y la facción recibirá 1 punto de facción. Si ocurre después del período de gracia, los cañones adicionales serán removidos a la fuerza por el staff y la facción ofensora recibirá 1 punto de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>9. Contraataque con Escudo o Gracia de Raid</span>
+                    <span class="rule-number">Regla 9</span>
+                </div>
+                <p>NO puedes contraatacar usando tus buffer counters mientras estés en escudo (shield) ni cuando tengas gracia de un raid. (Fase 3).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> A discreción del Strike Team según la gravedad.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>10. Distancia de Base a Borde del Mundo</span>
+                    <span class="rule-number">Regla 10</span>
+                </div>
+                <p>El caparazón de tu base (Base Shell) puede estar a un máximo de 4 chunks de distancia del borde del mundo (world border).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final del período de gracia para solucionar cualquier ilegalidad existente. Si no se realizan cambios al final del período de gracia, será movida a la fuerza por el staff y la facción recibirá 1 punto de facción. Si ocurre después del período de gracia, la base será movida a la fuerza por el staff y la facción ofensora recibirá 1 punto de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>11. Cajas de Contraataque por Lado</span>
+                    <span class="rule-number">Regla 11</span>
+                </div>
+                <p>Solo puedes tener 1 caja de contraataque (Buffer Counter Box) por lado. Esto incluye la creación de cajas vacías.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final del período de gracia para corregir cualquier ilegalidad existente. Si las cajas adicionales no son removidas al final del período de gracia, serán eliminadas mediante WorldEdit por el staff y la facción recibirá 1 punto de facción. Si ocurre después del período de gracia, las cajas adicionales serán removidas a la fuerza por el staff y la facción ofensora recibirá 1 punto de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>12. Altura de la Base (55 bloques)</span>
+                    <span class="rule-number">Regla 12</span>
+                </div>
+                <p>Tu base debe medir 55 bloques de arriba a abajo (desde Y 255 hacia abajo).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final del período de gracia para corregir cualquier ilegalidad existente. Si la base no se aumenta a 55 bloques al final del período de gracia, la caja será extendida por el staff y la facción recibirá 1 punto de facción. Si ocurre después del período de gracia, la caja será extendida por el staff y la facción ofensora recibirá 1 punto de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>1. Defensas Ilegales (No Apilables)</span>
+                    <span class="rule-number">Regla 1 (Adicional)</span>
+                </div>
+                <p>No se permiten defensas que incluyan mesas de encantamiento, marcos de portal de end (end portal frames), cofres, cofres trampa, vallas, puertas de valla, telarañas, muros de roca (cobblestone walls), alfombras, faros (beacons), estandartes (banners), barrotes de hierro, camas, o cualquier otro bloque sobre el cual no se pueda apilar arena.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre durante el período de gracia, la facción ofensora tendrá hasta el final del período de gracia para corregir cualquier ilegalidad existente. Si al finalizar el período de gracia no se retiran las defensas ilegales, serán removidas a la fuerza por el staff y la facción ofensora recibirá 1 punto de facción. Si la infracción ocurre después del período de gracia, la facción recibirá automáticamente 1 punto de facción y las defensas serán removidas a la fuerza por el staff. Nota: El bloque ilegal debe haber impactado el raid para que la sanción (strike) se considere válida.
+                </div>
+            </div>
+        </section>
+
+        <!-- GENERAL RAIDING & DEFENDING RULES -->
+        <section id="general-rules">
+            <h2 class="section-title">Reglas Generales de Raideo y Defensa (General Raiding & Defending Rules)</h2>
+            
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>1. Valor Mínimo de Base para Raideos (Puestos 1 al 4)</span>
+                    <span class="rule-number">Regla 1</span>
+                </div>
+                <p>DEBES tener una base con más del 90% de tu valor total colocado en ella para poder iniciar un nuevo temporizador de raid (raid timer) en otra base si estás en el f-top del puesto 1 al 4. NO SE PERMITE raidear a facciones del f-top 1 al 4 si no cumples con estos requisitos. (El valor mínimo que debe estar colocado es el 95% de tu valor total). Este valor debe estar colocado mientras estás sin escudo (off shield). Se te permitirá raidear el mismo día si has defendido tu base y has sido raideado, pero no se te permitirá raidear si fuiste raideado el día anterior.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Las facciones ofensoras reciben 3 puntos de facción y la eliminación de la TNT. La facción defensora recibirá un rollback completo si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>2. Prohibición de Parches de Arena/Printer en Ataque</span>
+                    <span class="rule-number">Regla 2</span>
+                </div>
+                <p>NO ESTÁ PERMITIDO reparar muros mediante printer, gen o apilador (patching) mientras te estén disparando. Tampoco puedes usar bots de arena (sand bots) para arreglar tus muros mientras recibes disparos. Debes esperar 5 minutos tras el último disparo en cajas de cañones para reparar con gen o printer; pero en las bases debes esperar hasta que comience la Fase 2.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El jugador implicado será baneado por 1 día (A DISCRECIÓN DEL ADMINISTRADOR).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>3. Reparaciones en Wilderness Fuera de Claim</span>
+                    <span class="rule-number">Regla 3</span>
+                </div>
+                <p>NO ESTÁ PERMITIDO defender tu buffer o caja de cañón reparando en territorio salvaje (wilderness) fuera de tus claims. Esto incluye reparar el flotado (float) de una facción enemiga.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El jugador es baneado por 1 día y los bloques son retirados. Si las reparaciones afectaron el resultado del raid significativamente (según lo determinado por el staff senior), la facción ofensora recibirá 1 punto de advertencia.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>4. Ataques Simultáneos Prohibidos</span>
+                    <span class="rule-number">Regla 4</span>
+                </div>
+                <p>Diferentes facciones no pueden raidear la misma base simultáneamente. Cada facción debe esperar 45 minutos entre raids (esto está moderado por un sistema automático en el juego).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 2 puntos de facción, ambos cañones son eliminados y la facción defensora recibe un rollback si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>6. Uso de un Cañón a la Vez y Tiempos de Espera</span>
+                    <span class="rule-number">Regla 6</span>
+                </div>
+                <p>Durante un raid, solo puedes usar un cañón de un raid claim a la vez. Si deseas cambiar al uso de un raid claim diferente, debes esperar 10 minutos después del último disparo de TNT del cañón en el raid claim original. También debes esperar 10 minutos para cambiar de cañón dentro de un mismo raid claim. Como excepción, puedes reducir este tiempo de cambio de 10 minutos a 15 segundos al alternar entre disparar un 1-10 stacker y un cañón reverse hybrid/255. Bajo ninguna circunstancia puedes disparar ambos cañones al mismo tiempo. Durante un raid no se te permite ajustar ni trasladar tus raid claims (lo que esencialmente te permitiría mover tu raid claim a lo largo de X cantidad de chunks). Por favor, consulta la Regla 9 de Límites de Cañones para más información sobre los 1-10 stackers y los cañones inversos (revs). Nota: Solo se permiten dos raid claims por lado de la base de una facción. Un intento de raid se considera finalizado cuando no se ha disparado TNT desde el raid claim de la facción atacante durante 45 minutos consecutivos (esto está moderado por un sistema automático en el juego).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> En caso de no esperar los 10 minutos completos antes de cambiar a disparar un cañón en un raid claim diferente, si el resultado del raid afectó negativamente a la facción defensora, la facción ofensora recibirá 2 puntos de advertencia y la facción defensora obtendrá un rollback si corresponde. Si el resultado del raid NO se vio afectado significativamente, la facción ofensora recibirá una advertencia verbal (a discreción del Strike Team).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>7. Tamaño Máximo de Claims de Raid</span>
+                    <span class="rule-number">Regla 7</span>
+                </div>
+                <p>El tamaño máximo de un raid claim es de 12x12 chunks con un claim de 20x1 chunks adicional para flotar (float).</p>
+                <p>Note (Nota): Si los claims ilegales causaron que el resultado del raid beneficiara a la facción atacante (a discreción del Strike Team), la facción defensora recibirá un rollback y la facción ofensora recibirá 2 puntos de facción. Si los claims ilegales no beneficiaron a la facción ofensora en el resultado del raid, esa facción recibirá una advertencia verbal. Se otorgará 1 punto de facción por reincidencia.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si dichos claims fueron utilizados (a discreción del Strike Team), la facción ofensora recibirá 1 punto de advertencia. Si dichos claims NO fueron utilizados (a discreción del Strike Team), la facción ofensora verá sus claims removidos a la fuerza y recibirá una advertencia verbal.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>8. Intención de Raideo en Claims de Raid</span>
+                    <span class="rule-number">Regla 8</span>
+                </div>
+                <p>Los raid claims deben ser usados únicamente con la intención de raidear a la facción. Solo se te permite tener 1 raid claim por lado de una base en cualquier momento. Los claims para un cañón de 1-stacker NO CUENTAN como un raid claim.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si la infracción ocurre después del período de gracia, la facción ofensora recibirá automáticamente 1 punto de facción y los raid claims adicionales serán removidos a la fuerza (a discreción del Strike Team).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>9. Murallas de la Caja de Cañón (Cannon Box)</span>
+                    <span class="rule-number">Regla 9</span>
+                </div>
+                <p>Solo se permite un máximo de 24 murallas (walls) en cada lado de una caja de cañón (cannon box), excluyendo la propia caja de cañón (para un total de 25 disparos de TNT para penetrar). Cualquier estructura que requiera un disparo adicional para penetrar el cañón en sí (por ejemplo, una pared trampa/trap wall) contará como una muralla. Estas murallas no pueden tener ninguna losa (slab) sobre ellas. NO ESTÁ PERMITIDO lo siguiente en las cajas de cañón: defensas de redstone, paredes regeneradoras (regenerating walls), paredes anti-nuke y cualquier bloque sobre el cual no se pueda apilar arena (por ejemplo, estandartes/banners, cabezas de jugadores). Las cajas de ajuste (adjust boxes) no cuentan como murallas a menos que cubran más del 50% del lado o de la caja del cañón. Las murallas de tu caja de cañón solo pueden estar separadas por una distancia máxima de 1 bloque.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si las murallas ilegales de la caja del cañón hicieron que el resultado del raid beneficiara a la facción atacante (a discreción del Strike Team), la facción defensora recibirá un rollback si corresponde y la facción ofensora recibirá 2 puntos de facción. Si las murallas ilegales no causaron que el resultado del raid beneficiara a la facción ofensora, esa facción recibirá 1 punto de facción. Si la facción ofensora tiene más de 40 murallas en su caja de cañón sin que haya un raid activo, recibirá una advertencia verbal y se le pedirá que retire las murallas excedentes. Si existen murallas adicionales mientras hay un raid activo, independientemente de si se les dispara o no, la facción recibirá la sanción correspondiente detallada anteriormente.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>10. Distancia y Murallas de Anti-Raid</span>
+                    <span class="rule-number">Regla 10</span>
+                </div>
+                <p>Los claims de anti-raid deben estar al menos a 2 chunks de distancia del último claim de tu buffer, y solo pueden tener un tamaño máximo de 7 x 7 chunks con un total de 8 murallas (para un total de 9 disparos de TNT para penetrar). (Excepto para el propósito de 1-stackers o cualquier cañón que dispare por debajo de Y 10). Estas murallas no pueden tener ninguna losa (slab) sobre ellas.</p>
+                <p>For the case of an active raid (En caso de un raid activo): Si los claims ilegales causaron que el resultado del raid beneficiara a la facción defensora (a discreción del Strike Team), el cañón de la facción atacante será restaurado (rollback) y la facción defensora recibirá 2 puntos de facción. Si los claims ilegales no causaron que el resultado del raid beneficiara a la facción defensora, dicha facción recibirá 1 punto de facción.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si los claims son utilizados, la facción recibirá 1 punto de advertencia en cualquier circunstancia (a discreción del Strike Team). Si los claims no son utilizados, la facción recibirá una advertencia verbal y los claims serán removidos a la fuerza. Si se excede el límite de murallas, la sanción será de 1 punto de advertencia y un baneo de 3 días para el jugador que las generó (genned them).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>11. Espera entre Diferentes Cañones de Contraataque</span>
+                    <span class="rule-number">Regla 11</span>
+                </div>
+                <p>Debes esperar 5 minutos después de tu último disparo de TNT antes de comenzar a utilizar un cañón de contraataque (side counter) diferente. Esto significa que, si disparaste con un cañón y posteriormente es destruido o explotado, deberás esperar los 5 minutos correspondientes antes de usar otro side counter.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibe 1 punto de advertencia, la facción defensora recibe un rollback si corresponde y el jugador responsable es baneado por 3 horas (A DISCRECIÓN DEL ADMINISTRADOR).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>12. Inmunidad de Ataque Externo a los 6 Chunks (6c)</span>
+                    <span class="rule-number">Regla 12</span>
+                </div>
+                <p>Cuando una facción está raideando a otra facción y han avanzado 6 chunks o más dentro de la base (no en el counter) y en cualquier nivel Y por encima de 200, nadie más puede dispararle a esa facción atacante hasta 5 minutos después del último disparo, excepto la facción que está siendo raideada. Solo tienes inmunidad contra nuevos temporizadores de raid DESPUÉS de haber alcanzado la marca de los 6 chunks. Cualquier persona puede estar en tu base hasta que se alcance dicha marca. Ejemplo: Si Karma le está disparando a Spook y están a 6 chunks dentro de la base, Triad no puede disparar a Karma, pero Spook sí puede disparar a Karma.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción que sea raideada o atacada mientras está a un 37.5% dentro de otra facción recibirá un rollback completo, y se pueden aplicar sanciones (strikes) dependiendo de la intención. Esto queda a discreción del Strike Team. Si un jugador es descubierto haciendo PvP en la base de la facción atacante sin pertenecer a la facción que está siendo atacada, recibirá un baneo de 1 día.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>13. Prohibición de Atacar a Terceros en Defensa Profunda (5c)</span>
+                    <span class="rule-number">Regla 13</span>
+                </div>
+                <p>Cuando una facción está siendo raideada o atacada por otra facción y los atacantes han avanzado (5 chunks) o más dentro de la base (no en el counter), la facción defensora no tiene permitido disparar a una tercera facción. La facción atacada debe primero contraatacar (counter) antes de poder iniciar un nuevo temporizador de raid en una tercera facción. Ejemplo: Si Karma le dispara a Spook y están a 5 chunks dentro de la base, Spook no puede disparar a Triad hasta que haya contraatacado el cañón activo de Karma.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si se raidea/ataca a una facción mientras una facción atacante está a 5 chunks dentro de ellos, la facción ofensora recibirá 3 puntos de facción, dependiendo de la intención. Esto queda a discreción del Strike Team.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>14. Distancia de Claims Anti-Raid al Borde del Mundo</span>
+                    <span class="rule-number">Regla 14</span>
+                </div>
+                <p>Todos los claims de anti-raid deben estar AL MENOS al ancho de tu Base Shell en chunks + 3 chunks de distancia del borde del mundo (world border). Por ejemplo, si tienes un base shell que tiene 5 chunks de ancho y está junto al borde del mundo, NO SE PERMITEN claims dentro de los 8 chunks del borde del mundo. Si tienes dudas sobre esta regla, crea un ticket y solicita que un miembro del staff te la explique. Nota: Esta regla no se aplica a ningún cañón por debajo de Y 10 (incluyendo los 1-stackers). Una facción defensora puede reclamar claims de anti-raid alineados con su base shell para contraatacar a un 1-stacker; SIN EMBARGO, esos claims de anti-raid deben ser desreclamados (unclaimed) lo antes posible (es decir, después de haber contraatacado al 1-stacker).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si los claims ilegales hicieron que el resultado del raid beneficiara a la facción defensora (a discreción del Strike Team), el cañón de la facción atacante será restaurado (rollback) y la facción defensora recibirá 2 puntos de facción. Si los claims ilegales no beneficiaron a la facción defensora en el resultado del raid, la facción ofensora recibirá 1 punto de advertencia.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>15. Contraataque Prohibido desde el Borde del Mundo</span>
+                    <span class="rule-number">Regla 15</span>
+                </div>
+                <p>NO ESTÁ PERMITIDO contraatacar desde el borde del mundo (world border) / cualquier cañón de contraataque que dispare desde el borde del mundo. Nota: Esta regla no se aplica a ningún cañón por debajo de Y 10 (incluyendo los 1-stackers). (Es decir, si un cañón está disparando hacia el sur a una base y el borde del mundo más cercano a la base está al oeste, los contraataques NO TIENEN PERMITIDO disparar hacia el este al cañón atacante; las mismas reglas se aplican a las demás direcciones).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si los claims ilegales hicieron que el resultado del raid beneficiara a la facción defensora (a discreción del Strike Team), el cañón de la facción atacante será restaurado (rollback) y la facción defensora recibirá 2 puntos de facción, además la persona que dispara el cañón será baneada por 3 días. Si los claims ilegales no beneficiaron a la facción defensora en el resultado del raid, la facción ofensora recibirá 1 punto de advertencia.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>16. Acciones Ilegales Contra la Caja de Cañón</span>
+                    <span class="rule-number">Regla 16</span>
+                </div>
+                <p>NO ESTÁ PERMITIDO disparar a la izquierda/derecha (left/right shooting) a una caja de cañón, realizar ajustes detrás de una caja de cañón, flotar en wilderness (wilderness floating) o disparar en el aire (midairing) a una caja de cañón.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción recibe 4 puntos de facción, el jugador que construyó/disparó el cañón es baneado por 7 días, y el cañón es restaurado (rollback). La sanción final queda a discreción del equipo de administración (Admin Team).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>17. Claims Anti-Raid para Contraataque y No Obstrucción</span>
+                    <span class="rule-number">Regla 17</span>
+                </div>
+                <p>Solo se te permite reclamar claims de anti-raid con la intención de contraatacar con cañones, no para obstruir. Se permiten claims de 1 chunk cerca de las cajas de cañón enemigas con el propósito de volar o establecer puntos de teletransporte (warps), pero estos deben mantenerse al mínimo absoluto y desreclamarse (unclaim) lo antes posible. Estos claims no deben posicionarse de manera que obstruyan a un atacante potencial a reclamar/crear una caja de cañón (por ejemplo, reclamar 1 chunk en medio de una caja de cañón no reclamada para que ya no pueda ser utilizada). Tampoco puedes dañar/griefear alrededor de tu buffer para obstruir un reclamo de raid potencial o un contraclaim (por ejemplo, spamear genbuckets, agua, lava o bloques difíciles de minar como telarañas). Esta regla se aplica tanto a las facciones defensoras como a las atacantes.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Los claims/bloques de obstrucción serán removidos a la fuerza y la facción ofensora recibirá 1 punto de facción (a discreción del Strike Team).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>18. Gaps y Accesibilidad de Cajas de Cañón</span>
+                    <span class="rule-number">Regla 18</span>
+                </div>
+                <p>NO puedes diseñar tu caja de cañón (cannon box) de manera que sea inalcanzable mediante enderpearls (por ejemplo, grandes espacios vacíos/air gaps). No puedes tener espacios mayores a 1 bloque entre las paredes de la caja del cañón que estén directamente alineadas con la caja del cañón (esto significa que puedes tener espacios mayores a 1 bloque para trampas cerca de las esquinas de tu caja de cañón que no estén directamente alineadas con ella).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La caja del cañón será eliminada mediante WorldEdit por el staff. Las infracciones posteriores por parte de la facción ofensora resultarán en la asignación de 1 punto de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>19. Cañones Falsos para Activar Temporizadores (Fake Raids)</span>
+                    <span class="rule-number">Regla 19</span>
+                </div>
+                <p>NO está permitido montar un cañón con la única intención de disparar a la base de otra facción unas pocas veces (o incluso una sola vez) para activar el temporizador de raid de esa facción (por ejemplo, montar un 40-stacker, disparar una vez e irse). Esto incluye dispararte a ti mismo con una facción secundaria (alt faction) para obtener un escudo gratis.</p>
+                <p>Para aclarar: solo puedes disparar fuera de la línea de la base si demuestras y puedes probar una intención de disparar a la izquierda/derecha (left/right shoot) en una cantidad de tiempo razonable. El cañón que dispara a la izquierda o a la derecha debe estar ubicado en un lugar razonable (no completamente en la esquina de los wrappers, lo que significaría tener que hacer lefty a un buffer completo). Se te permite apuntar a un buffer counter para poder establecerte del otro lado.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibirá 3 puntos de facción (A DISCRECIÓN DEL ADMINISTRADOR).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>20. Limitación de Uso del Buffer Counter</span>
+                    <span class="rule-number">Regla 20</span>
+                </div>
+                <p>Solo se te permite usar tu buffer counter para contraatacar un intento de raid. No puedes usar tu buffer counter para disparar a la base de otra facción, a su cañón de contraataque (counter cannon) ni a contraataques laterales (side counters).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción ofensora recibirá 2 puntos de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>21. Cañones bajo Y10 y Reglas de Gracia</span>
+                    <span class="rule-number">Regla 21</span>
+                </div>
+                <p>Los cañones con un cañón (barrel) que dispare en o por debajo de Y 10 no se consideran un intento de raid a menos que puedas penetrar la base con él. No activan ningún período de gracia y deben detenerse cuando alguien inicie un intento de raid real. (La facción defensora debe notificar a la facción que está disparando el 1-stacker).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Si el 1-stacker afectó significativamente a la facción defensora para impedir el intento de raid real, cualquier daño realizado será revertido (a discreción del administrador). La facción que interfiera recibirá 2 puntos de advertencia de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>22. Muros en Buffer Counters y Chimeneas</span>
+                    <span class="rule-number">Regla 22</span>
+                </div>
+                <p>Puedes tener hasta 32 murallas en línea con tus buffer counters. No puedes usar una chimenea (chimney) en tu buffer counter.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> 3 puntos de facción y remoción de las murallas ilegales.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>24. Prohibición Total de Losas (Slabs)</span>
+                    <span class="rule-number">Regla 24</span>
+                </div>
+                <p>No se permite ningún tipo de losa (slab) en tu caja de cañón (cannon box) bajo ninguna circunstancia.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Eliminación de las losas ilegales y (a discreción del administrador si corresponde).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>26. Pre-Counters Prohibidos</span>
+                    <span class="rule-number">Regla 26</span>
+                </div>
+                <p>NO se permiten cañones de contraataque preconstruidos (pre-built counters) durante un raid. Esto incluye construir contraataques antes de un raid, durante o después para golpear una caja de cañón que aún no ha sido creada.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Las facciones ofensoras reciben 3 puntos de facción y la facción defensora recibirá un rollback completo si corresponde.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>27. Ocultamiento de Valor de Facción</span>
+                    <span class="rule-number">Regla 27</span>
+                </div>
+                <p>NO está permitido ocultar valor (hide value). Esto incluye, pero no se limita a, saldos de dinero personales, saldos de la facción y spawners. Cualquier intento de eludir esta regla resultará en una sanción.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Eliminación del valor oculto + Descalificación (DQ) (a discreción del administrador si corresponde).
+                </div>
+            </div>
+        </section>
+
+        <!-- CORNER RULES -->
+        <section id="corners">
+            <h2 class="section-title">Reglas de Esquinas (Corner Rules)</h2>
+            
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>1. Derechos de Reclamación de Esquinas</span>
+                    <span class="rule-number">Regla 1</span>
+                </div>
+                <p>La facción que reclame el chunk de la esquina real primero tendrá los derechos sobre esa esquina. Luego podrás usar el comando <code>/f claim corner</code>.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>2. Límite de Esquinas</span>
+                    <span class="rule-number">Regla 2</span>
+                </div>
+                <p>Tu facción solo puede tener 1 esquina a la vez.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El reclamo ilegal será desreclamado por un miembro del staff.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>3. Trampas para Obtener Esquinas</span>
+                    <span class="rule-number">Regla 3</span>
+                </div>
+                <p>Hacer trampas para obtener una esquina (por ejemplo, usar temporizadores modificados, hacks de velocidad o vuelo/fly para llegar allí antes que otros jugadores) resultará en la pérdida del reclamo.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El jugador es baneado de forma permanente y la esquina es desreclamada.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>4. Reclamación Inactiva o Especulación de Esquinas</span>
+                    <span class="rule-number">Regla 4</span>
+                </div>
+                <p>Reclamar una esquina con la única intención de venderla y no jugar el mapa no está permitido. No puedes mantener una esquina si no planeas jugar el mapa.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La esquina será desreclamada por el staff.
+                </div>
+            </div>
+        </section>
+
+        <!-- FACTION BANS & MISC -->
+        <section id="bans-misc">
+            <h2 class="section-title">Baneos de Facciones y Varios (Faction Bans & Miscellaneous)</h2>
+            
+            <div class="faction-bans-grid">
+                <div class="ban-card">
+                    <h4>Infracciones Moderadas <span class="points-badge">3 Puntos</span></h4>
+                    <ul>
+                        <li>Compartir cuentas (Account Sharing)</li>
+                        <li>Jugador en Lista Negra (Blacklisted Player)</li>
+                        <li>Alcanzar 4 baneos de facción</li>
+                    </ul>
+                </div>
+                <div class="ban-card">
+                    <h4>Infracciones Simples <span class="points-badge">2 Puntos</span></h4>
+                    <ul>
+                        <li>Cada 2 baneos adicionales después de los primeros 4 baneos de facción.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <p><strong>Nota:</strong> Las infracciones anteriores son acumulativas, lo que significa que si tu facción alcanza los 11 baneos y luego alcanza los 14 baneos más adelante, tu facción recibirá 2 y 3 puntos de sanción, respectivamente, para un total de 5 puntos acumulados.</p>
+            </div>
+
+            <h3 class="subsection-title">Otros (Descalificación instantánea y posible disolución. A discreción de la administración)</h3>
+            <ul>
+                <li>Aprovecharse de glitches y/o bugs (bugs de juego).</li>
+                <li>Abuso grave de permisos por parte de un miembro del staff.</li>
+                <li>Detectores de raid (Raid Detectors).</li>
+                <li>Si una facción se retira (quits), su base será eliminada mediante WorldEdit.</li>
+                <li>Regalar / fusionar cualquier tipo de valor.</li>
+            </ul>
+
+            <h3 class="subsection-title">Puntos de Advertencia de Facción (Faction Warning Points)</h3>
+            <ul>
+                <li><strong>10 Puntos:</strong> Se remueve el 25% de la riqueza/puntos de la facción.</li>
+                <li><strong>15 Puntos:</strong> Se remueve el 50% de la riqueza/puntos de la facción.</li>
+                <li><strong>20 Puntos:</strong> Se remueve el 75% de la riqueza/puntos de la facción.</li>
+                <li><strong>25 Puntos:</strong> La facción es disuelta (la base es eliminada con WorldEdit).</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">Todas estas sanciones, excepto la disolución de la facción, se aplicarán al final del mapa (con la excepción de la duplicación/duping y el uso de scripts/scripting, que se aplican con efecto inmediato).</p>
+        </section>
+
+        <!-- OUTPOST RULES -->
+        <section id="outpost">
+            <h2 class="section-title">Reglas del Outpost de Raideo (Raiding Outpost Rules)</h2>
+            <p>Las reglas del outpost de raideo (raiding outpost) son las mismas que las reglas de raideo normales descritas anteriormente, a excepción de las siguientes excepciones:</p>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>1. Límites de Claims y Murallas en Outpost</span>
+                    <span class="rule-number">Regla 1</span>
+                </div>
+                <p>El tamaño máximo para un claim de raid en el outpost de raideo es de 11x11 con un máximo de 16 murallas en tu caja de raid (raid box). (Usa /f claim 5, NO /f claim 11).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El claim de raid ilegal será desreclamado. En caso de múltiples infracciones, la facción recibirá 1 punto de facción (a discreción del administrador).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>2. Caja de Cañón Única en Combate</span>
+                    <span class="rule-number">Regla 2</span>
+                </div>
+                <p>Mientras intentas raidear el outpost de raideo, solo puedes usar 1 caja de cañón (cannon box). Esto significa que el claim de raid/caja de cañón con el que comenzaste debe usarse durante todo el intento. NO SE TE PERMITE cambiar a otra caja de cañón o raid claim durante tu raid. Esto significa que si la facción defensora penetra (breaches) tu caja de cañón, NO SE TE PERMITE cambiar a otra caja de cañón hasta que pasen 5 minutos desde tu último disparo (esto incluye si tu cañón explota).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción recibe 1 punto de advertencia (a discreción del administrador).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>3. Defensa del Outpost Limitada a Claims</span>
+                    <span class="rule-number">Regla 3</span>
+                </div>
+                <p>NO SE TE PERMITE defender el outpost de raideo fuera de los claims de "RaidOutpost", lo que significa que NO puedes extender murallas. Esto incluye reparar el flotado (float) de una facción enemiga.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El jugador implicado es baneado por 1 día y los bloques son eliminados.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>4. Contraataques desde un Solo Lado</span>
+                    <span class="rule-number">Regla 4</span>
+                </div>
+                <p>Solo tienes permitido disparar al cañón de un enemigo desde UN SOLO LADO en cualquier momento dado. Debes esperar 5 minutos antes de cambiar a disparar un segundo contraataque lateral (side counter).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> La facción recibe 3 puntos de facción (a discreción del administrador).
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>5. Prohibición de Construcción y Griefing en Alrededores</span>
+                    <span class="rule-number">Regla 5</span>
+                </div>
+                <p>NO puedes reclamar, construir ni "griefear" de forma aleatoria alrededor del outpost de raideo.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Baneo de 1 día para cualquier jugador involucrado. Se eliminarán todas las estructuras que obstruyan.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>6. Abuso del Temporizador de Outpost</span>
+                    <span class="rule-number">Regla 6</span>
+                </div>
+                <p>NO ESTÁ PERMITIDO abusar intencionadamente del plugin del temporizador de raid del outpost de raideo para evitar que otras facciones lo raideen (por ejemplo, usar una facción secundaria/alt faction para disparar al outpost de raideo cada 10 minutos).</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El jugador que disparó el cañón es baneado por 7 días, y la facción ofensora recibirá 2 puntos de facción.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>7. Restricciones de Contraataques en Outpost</span>
+                    <span class="rule-number">Regla 7</span>
+                </div>
+                <p>Se te permite contraatacar desde los lados de una caja de cañón. NO se te permite disparar hacia la izquierda/derecha (left shoot) o en el aire (midair) a las cajas de cañón. Tampoco se permite contraatacar desde atrás o desde el frente.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>8. Gen/Printer Patching en Outpost</span>
+                    <span class="rule-number">Regla 8</span>
+                </div>
+                <p>NO SE PERMITE de ninguna manera reparar mediante Gen Patching o Printer Patching mientras recibes disparos. Debes esperar 5 minutos después del último disparo para reparar con gen o printer.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> El jugador es baneado por 1 día.
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span>9. Protección del Warp de Outpost</span>
+                    <span class="rule-number">Regla 9</span>
+                </div>
+                <p>NO puedes griefear, construir, destruir, campear ni crear ningún tipo de trampa alrededor del punto de teletransporte (warp) del outpost de raideo.</p>
+                <div class="punishment">
+                    <strong>Sanción:</strong> Baneo de 1 día para cualquier jugador involucrado. Se eliminarán todas las estructuras que obstruyan.
+                </div>
+            </div>
+        </section>
+
+        <!-- GLOBAL RULES -->
+        <section id="global-rules">
+            <h2 class="section-title">Reglas Globales (Global Rules)</h2>
+            <div class="note-box">
+                <p><strong>Sitio web:</strong> <a href="https://aetdramc.live" target="_blank" style="color: var(--accent-purple); text-decoration: none;">https://aetdramc.live</a></p>
+                <p><strong>Tienda:</strong> <a href="https://store.aetdramc.live" target="_blank" style="color: var(--accent-purple); text-decoration: none;">store.aetdramc.live</a></p>
+                <p><strong>Discord:</strong> <a href="https://discord.gg/aetdramc" target="_blank" style="color: var(--accent-purple); text-decoration: none;">discord.gg/aetdramc</a></p>
+                <p><strong>IP del Servidor:</strong> <code>play.aetdramc.live</code></p>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
